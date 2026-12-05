@@ -38,7 +38,7 @@ Based on course lecture code and these tutorials: Daniel Shiffman's Coding Chall
 
 ## Media in this public version
 
-My submitted version used personal photos and commercial recordings, so this demo replaces them with generated abstract images and two original tracks created for this repo (free to reuse). The code is otherwise the same.
+My submitted version used personal photos and commercial recordings, so this public demo uses free Unsplash photos and two original tracks made for this repo. The code is otherwise the same. See [CREDITS.md](CREDITS.md).
 
 ## Run locally
 

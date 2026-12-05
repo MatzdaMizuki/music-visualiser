@@ -55,33 +55,33 @@ function preload(){
 
     // Upload various images.
     // Images for backgrounds
-    img['bgSpectrum'] = loadImage('assets/bgSpectrum.jpg');
-    img['bgNoise'] =loadImage('assets/bgNoise.jpg')
-    img['bgWave'] = loadImage('assets/bgWave.jpg');
+    img['bgSpectrum'] = loadImage('assets/dj-hands.jpg');
+    img['bgNoise'] = loadImage('assets/neon-notes.jpg');
+    img['bgWave'] = loadImage('assets/note-puzzle.jpg');
 
 
     // Page 1 - Spectrum page
-    img['spectrumArt'] = loadImage('assets/spectrumArt.png');
+    img['spectrumArt'] = loadImage('assets/headphones.jpg');
     
     // Page 2 - GUI- base
     
-    img['travelB'] = loadImage('assets/travelB.png');
-    img['travelA'] = loadImage('assets/travelA.png');
-    img['travelC'] = loadImage('assets/travelC.png');
-    img['travelD'] = loadImage('assets/travelD.png');
+    img['travelB'] = loadImage('assets/gold-notes.jpg');
+    img['travelA'] = loadImage('assets/cherry-notes.jpg');
+    img['travelC'] = loadImage('assets/sheet-music.jpg');
+    img['travelD'] = loadImage('assets/record-shop.jpg');
 
     // Page 3 for noise_base
-    img['bgNoise'] = loadImage('assets/bgNoise.jpg');
-    img['noiseA'] = loadImage('assets/noiseA.png');
-    img['noiseB'] = loadImage('assets/noiseB.png');
-    img['noiseC'] = loadImage('assets/noiseC.png');
-    img['noiseD'] = loadImage('assets/noiseD.png');  
+    img['bgNoise'] = loadImage('assets/neon-notes.jpg');
+    img['noiseA'] = loadImage('assets/vinyl-spines.jpg');
+    img['noiseB'] = loadImage('assets/record-shop.jpg');
+    img['noiseC'] = loadImage('assets/cherry-notes.jpg');
+    img['noiseD'] = loadImage('assets/gold-notes.jpg');  
 
     // Page 4 for Needle background
-    img['panelA'] = loadImage('assets/panelA.jpg');
-    img['panelB'] = loadImage('assets/panelB.jpg');
-    img['panelD'] = loadImage('assets/panelD.jpg');
-    img['panelC'] = loadImage('assets/panelC.jpg');
+    img['panelA'] = loadImage('assets/vinyl-spines.jpg');
+    img['panelB'] = loadImage('assets/record-shop.jpg');
+    img['panelD'] = loadImage('assets/cherry-notes.jpg');
+    img['panelC'] = loadImage('assets/sheet-music.jpg');
 }
 
 function setup(){
