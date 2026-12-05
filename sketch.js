@@ -44,7 +44,7 @@ function preload(){
     // Create name argument so that we can use it in song button label.
 
     // Bach: Goldberg Variations, played by Kimiko Ishizaka (CC0 / public domain recording)
-    var tracks = [['bach_aria', 'Aria'], ['bach_var05', 'Variation 5'], ['bach_var07', 'Variation 7'], ['bach_var16', 'Variation 16'], ['bach_var25', 'Variation 25']];
+    var tracks = [['bach_var14', 'Variation 14'], ['bach_var25', 'Variation 25'], ['bach_var07', 'Variation 7'], ['bach_var16', 'Variation 16']];
     sounds = tracks.map(function(t) {
         var snd = loadSound('assets/' + t[0] + '.mp3', function() { snd.setVolume(1); });
         snd.name = "J.S. Bach, K. Ishizaka: " + t[1];

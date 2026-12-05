@@ -39,7 +39,7 @@ Based on course lecture code and these tutorials: Daniel Shiffman's Coding Chall
 
 ## Media in this public version
 
-My submitted version used personal photos and commercial recordings, so this public demo uses free Unsplash photos and a public-domain (CC0) piano recording: five movements from Bach's Goldberg Variations played by Kimiko Ishizaka. The code is otherwise the same. See [CREDITS.md](CREDITS.md).
+My submitted version used personal photos and commercial recordings, so this public demo uses free Unsplash photos and a public-domain (CC0) piano recording: four variations from Bach's Goldberg Variations played by Kimiko Ishizaka. The code is otherwise the same. See [CREDITS.md](CREDITS.md).
 
 ## Run locally
 
