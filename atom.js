@@ -35,8 +35,8 @@ class Atom {
         this.acc = this.pos.copy().mult(random(0.0001,0.000001));
         // Width of atom is random for variety.
         this.w = random(1,5);
-        // Random pastel colors are used for the atoms.
-        this.color = [random(150, 255), random(150,255), random(150, 255)];
+        // Random strong colours are used for the atoms (pastels were hard to read).
+        this.color = uiVivid(random(0, 360));
     }
 
     // Method to update the position of atoms.

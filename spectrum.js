@@ -1,61 +1,47 @@
-// This page is cover page of app. It incorporates two main functions. First, fireworks provided by professor, second, musicalText which I wrote.
+// Page 1 - Spectrum: rounded frequency bars + cut-out headphones + fireworks on every beat + pulsing title.
 function Spectrum() {
-    // Define a name for this instance.
     this.name = "spectrum";
-
-    // Initialize an empty array for sampleBuffer.
     var sampleBuffer = [];
-
-    // Create a new instance of Fireworks.
     this.fireworks = new Fireworks();
-
-    // Create an instance of MusicalText.
-    // MusicalText is the code I wrote.
     this.musicalText = new MusicalText();
 
-    // Method to define the text size scale based on the window size.
-    // It is now handled inside MusicalText.
-
-    // Define a draw method for Spectrum.
     this.draw = function() {
-        // Begin recording transformations.
         push();
-
-        // Analyze the current sound's frequency spectrum.
         var spectrum = fourier.analyze();
 
-        // Initialize a variable to hold the sum of the squares of the spectrum's elements.
         var sum = 0;
+        for (var i = 0; i < spectrum.length; i++) { sum += spectrum[i] * spectrum[i]; }
+        if (DetectBeat(sampleBuffer, sum)) { this.fireworks.addFirework(); }
 
-        // Calculate the sum of the squares of the spectrum's elements.
-        for (var i = 0; i < spectrum.length; i++) {
-            sum += spectrum[i] * spectrum[i];
+        // 1. Rounded frequency bars (low -> high, left -> right) behind everything
+        var bars = width < 700 ? 24 : 48;
+        var span = width * 0.86, bw = span / bars, midY = height * 0.46;
+        noStroke();
+        for (var b = 0; b < bars; b++) {
+            var bin = floor(map(pow(b / bars, 1.8), 0, 1, 2, 520));
+            var e = spectrum[bin] / 255;
+            var bh = 8 + e * height * 0.42;
+            var col = uiVivid(map(b, 0, bars, 330, 215));
+            fill(col[0], col[1], col[2], 215);
+            rect(width * 0.07 + b * bw + bw * 0.18, midY - bh / 2, bw * 0.64, bh, bw * 0.32);
         }
 
-        // If a beat is detected, add and update a firework.
-        if (DetectBeat(sampleBuffer, sum)) {
-            this.fireworks.addFirework();
-            this.fireworks.update();
-        }
+        // 2. Headphone cut-out, gently pulsing with the bass
+        var bass = fourier.getEnergy("bass") / 255;
+        var hpH = min(height * 0.62, 560) * (1 + bass * 0.06);
+        var hp = img['headphones'];
+        var hpW = hpH * hp.width / hp.height;
+        drawingContext.save();
+        drawingContext.shadowColor = 'rgba(255,140,60,' + (0.25 + bass * 0.5) + ')';
+        drawingContext.shadowBlur = 50 + bass * 60;
+        image(hp, (width - hpW) / 2, midY - hpH / 2, hpW, hpH);
+        drawingContext.restore();
 
-        // Call the musicalText draw method with the spectrum.
+        // 3. Fireworks on top, so nothing hides them
+        this.fireworks.update();
+
+        // 4. Title
         this.musicalText.draw(spectrum);
-
-        
-        // This is the code I wrote
-        // Set the size of the image according to the window's width.
-        var imgScaleFactor = map(window.innerWidth, 400, 1600, 0.2, 0.5);
-        var imgWidth = img['spectrumArt'].width * imgScaleFactor;
-        var imgHeight = img['spectrumArt'].height * imgScaleFactor;
-
-        // Define the image's position.
-        var imgX = (window.innerWidth - imgWidth) / 2;
-        var imgY = (window.innerHeight - imgHeight) / 2;
-
-        // Draw the image named 'spectrumArt' on the canvas.
-        image(img['spectrumArt'], imgX, imgY, imgWidth, imgHeight);
-
-        // Apply the transformations.
         pop();
     };
 }

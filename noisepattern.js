@@ -1,6 +1,6 @@
 // Resource: Primary source code is YouTube Perlin Noise to draw cherry blossom like petals.
 //"Coding Challenge #24: Perlin Noise Flow Field" (Link: https://www.youtube.com/watch?v=BjoM9oKOAKY&t=1639s )
-// First change I made is calling Switching_images function to display the memory photos over the design.
+// (The central photo slideshow of the original submission was removed so the petals are the focus.)
 // Another change is I added maxSpectrum variable to get the maximum value from the spectrum, which is used to decide the shade of pink (larger spectrum, darker pink)
 // The idea is based on the professor's code on spectrum where spectrum color changed based on fourier analysis amplitude. 
 
@@ -8,7 +8,6 @@
 function NoisePattern() {
     this.name = "noisepattern";
 
-    var noiseBaseImageSwitcher = new Switching_Images([img.noiseA, img.noiseB, img.noiseC, img.noiseD]);
     var inc = 0.1; // Increment value for the noise function
     var scl = 10;  // Scale of each grid cell
     var cols, rows; 
@@ -49,7 +48,7 @@ function NoisePattern() {
             let g = map(maxSpectrum, 120, 180, 255, 0);    // Green component varies from full white to dark pink
             let b = map(maxSpectrum, 120, 180, 255, 127);  // Blue component varies from full white to dark pink
             stroke(r, g, b);
-            strokeWeight(2);
+            strokeWeight(2.5);
             line(this.pos.x, this.pos.y, this.prevPos.x, this.prevPos.y);
             this.updatePrev();
         };
@@ -111,7 +110,7 @@ function NoisePattern() {
                 push();
                 translate(x * scl, y * scl);
                 rotate(v.heading());
-                stroke(200, 50);
+                stroke(255, 16);
                 line(0, 0, scl, 0);
                 pop();
 
@@ -127,7 +126,6 @@ function NoisePattern() {
             petals[i].edge();
             petals[i].show();
         }
-        noiseBaseImageSwitcher.draw(); 
     };
 
     this.onResize = function() {

@@ -1,7 +1,6 @@
 // This function is for drawing the waveform onto the screen.
 // It creates multiple waves in a loop to simulate ocean waves, matching the background image.
-// It also adds images of cyclists (students) that move from right to left across the screen. 
-// The speed of the cyclists can be controlled by a GUI button.
+
 function Gui_Base() {
     this.name = "gui_base"; 
 
@@ -29,7 +28,7 @@ function Gui_Base() {
         stroke(255);
 
         // Draw travelling objects on the screen
-        this.travelling_images.onResize(width);
+        if (this._w !== width || this._h !== height) { this.travelling_images.onResize(width); this._w = width; this._h = height; }
         this.travelling_images.draw();
 
         // Display the GUI only if this visualization is selected

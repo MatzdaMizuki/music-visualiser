@@ -1,66 +1,53 @@
-// REF: 'manage_cow' from the lecture week 1
-// 1.206 Object orientation in practice, part 1
-// The originality is the use of image in array, instead of same object.
-// In addition, I added onResize function following the method from Needle.
-
+// REF: 'manage_cow' from the lecture week 1 (1.206 Object orientation in practice, part 1).
+// Originality: a looping conveyor of background-removed photos instead of a single repeated object,
+// whose spacing follows the screen size (onResize, following the method used in Needles).
 function Travelling_Images(canvasWidth) {
-    var friendsImages = [ 
-        img['travelA'],
-        img['travelB'],
-        img['travelC'],
-        img['travelD']
-    ];
+    var kids = img['kids'] || [];
+    var offset = 0;
+    this.movementSpeed = 1.5;
+    var bob = 6;
+    var gap = 0.35;      // gap between figures, as a share of figure height
+    var layout = [];     // {image, x, w, h}
+    var loopLength = 1;
 
-    var imagePos = 0;
-    this.movementSpeed = 1.5; 
-    var trembleAmount = 5;
-
-    this.friends_gui = [];
-    for (var i = 0; i < 1000; i++) {
-        var size;
-        if (canvasWidth > 1024) size = 500;
-        else if (canvasWidth <= 1024 && canvasWidth > 768) size = 400;
-        else size = 300;
-
-        var imageRatio = friendsImages[i % friendsImages.length].height / friendsImages[i % friendsImages.length].width;
-
-        this.friends_gui.push({
-            image: friendsImages[i % friendsImages.length],
-            // Set the initial horizontal position of images.
-            // Do not forget to adjust corresponding code in Resize function!
-            x: (0.25 + i * 0.5) * size, 
-            size: size,
-            width: size,
-            height: size * imageRatio // maintain aspect ratio
-        });
-    }
+    this.onResize = function(newCanvasWidth) {
+        var h = constrain(height * 0.56, 220, 520);
+        layout = [];
+        var x = 0;
+        for (var i = 0; i < kids.length; i++) {
+            var w = h * kids[i].width / kids[i].height;
+            // Wide figures (a child hiding behind hands) are scaled down so every figure looks similar in size.
+            var k = constrain(1.35 * h / max(w, h * 1.35), 0.7, 1);
+            var fh = h * k * (i % 2 ? 0.92 : 1), fw = fh * kids[i].width / kids[i].height;
+            layout.push({ image: kids[i], x: x, w: fw, h: fh });
+            x += fw + h * gap;
+        }
+        loopLength = max(x, 1);
+    };
+    this.onResize(canvasWidth);
 
     this.draw = function () {
-        imagePos -= this.movementSpeed;
-
-        for (var i = 0; i < this.friends_gui.length; i++) {
-            var s_img = this.friends_gui[i].image;
-            var s_x = this.friends_gui[i].x + imagePos;
-            var s_y = height * 0.5 + map(sin(frameCount * 0.05), -1, 1, -trembleAmount, trembleAmount);
-            image(s_img, s_x, s_y, this.friends_gui[i].width, this.friends_gui[i].height);
+        if (!layout.length) { return; }
+        offset = (offset + this.movementSpeed) % loopLength;
+        var bass = fourier.getEnergy("bass") / 255;
+        // Draw enough copies of the whole loop to cover the screen
+        var copies = ceil(width / loopLength) + 2;
+        push();
+        drawingContext.shadowColor = 'rgba(0,0,0,0.45)';
+        drawingContext.shadowBlur = 24;
+        drawingContext.shadowOffsetY = 12;
+        for (var c = -1; c < copies; c++) {
+            for (var i = 0; i < layout.length; i++) {
+                var L = layout[i];
+                var x = L.x + c * loopLength - offset;
+                if (x > width || x + L.w < 0) { continue; }
+                var s = 1 + bass * 0.05;
+                var yBob = sin(frameCount * 0.05 + i * 0.9) * bob;
+                // Figures stand on a shared baseline near the bottom third of the screen
+                var base = height * 0.80 + yBob;
+                image(L.image, x - (L.w * (s - 1)) / 2, base - L.h * s, L.w * s, L.h * s);
+            }
         }
-    };
-// This is the code I wrote - changing the size of image according to the canvas size.
-    this.onResize = function(newCanvasWidth) {
-        for (var i = 0; i < this.friends_gui.length; i++) {
-            var size;
-            if (newCanvasWidth > 1024) size = 500;
-            else if (newCanvasWidth <= 1024 && newCanvasWidth > 768) size = 400;
-            else size = 300;
-
-            var imageRatio = this.friends_gui[i].image.height / this.friends_gui[i].image.width;
-
-            this.friends_gui[i].size = size;
-            this.friends_gui[i].width = size;
-            this.friends_gui[i].height = size * imageRatio; // maintain aspect ratio
-            // Adjust the space between images when window size changed.
-            this.friends_gui[i].x = i * size * 1.5; 
-        }
+        pop();
     };
 }
-

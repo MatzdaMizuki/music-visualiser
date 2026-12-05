@@ -51,20 +51,24 @@ function ControlsAndInput(vis,sounds, buttons,playButton) {
 
     // This function draws the buttons on the screen.
     this.draw = function() {
-        push();   
-        // Set the button styles.
-        fill("white");
-        stroke("gray");
-        strokeWeight(2);
-        textSize(12);     
-        // Draw all buttons.
+        push();
+        // Control dock: translucent pill behind back / play / forward
+        this.playButton.onResize();
+        var dockW = 252, dockH = 72;
+        var dx = width / 2 - dockW / 2, dy = this.playButton.y + this.playButton.height / 2 - dockH / 2;
+        uiGlass(dx, dy, dockW, dockH, dockH / 2, 170);
+        // Page indicator dots above the dock
+        var n = vis.visuals.length, gap = 16, startX = width / 2 - (n - 1) * gap / 2;
+        noStroke();
+        for (var i = 0; i < n; i++) {
+            var active = vis.visuals[i] === vis.selectedVisual;
+            fill(255, 255, 255, active ? 240 : 90);
+            ellipse(startX + i * gap, dy - 16, active ? 8 : 6, active ? 8 : 6);
+        }
         this.playButton.draw();
-        // Drawing additional button is I wrote.
         this.forwardButton.draw();
         this.backButton.draw();
         this.hamburgerButton.draw();
-        // If the hamburger button is pressed (which means the song selection menu is displayed), 
-        // draw the song options buttons. This is the code I wrote.
         if (this.hamburgerButton.SongSelectionDisplayed) {
             for (let button of this.buttons) {
                 button.show();

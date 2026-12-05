@@ -27,15 +27,15 @@ function Fibonacci() {
   this.fibo = [0, 1];
   this.SGN = [1, 1, -1, -1];
 
-  // Array of different green RGB values
+  // Strong Apple-style system colours (replaces the original pale pastels so the page reads clearly)
   this.colors = [
-    [240, 240, 240, 0.8], // Pastel Cloud White
-    [204, 255, 204, 0.8], // Very Pale Green
-    [255, 182, 193, 0.8], // Rosy Dawn Red
-    [173, 216, 230, 0.8], // Ocean at Dawn Blue
-    [255, 253, 208, 0.8]  // Morning Sun Yellow
-];
-
+    [10, 132, 255],   // blue
+    [191, 90, 242],   // purple
+    [255, 55, 95],    // pink
+    [255, 159, 10],   // orange
+    [48, 209, 88],    // green
+    [100, 210, 255]   // teal
+  ];
 
   this.generateFibo = function(ind) {
     this.fibo = [0, 1];
@@ -95,19 +95,32 @@ function Fibonacci() {
     });
   }
 
-  // Method to color the rectangle
+  // Method to color the rectangle.
+  // Extension: some of the LARGE squares are filled with a (cover-cropped) photo instead of a flat colour.
+  this.photosDrawn = 0;
   this.colRect = function(xPos, yPos, wd, ht, ind) {
-  let scalar = width / this.fibo[0];
-    
+    let scalar = width / this.fibo[0];
+    let x = scalar * Math.min(xPos, xPos + wd), y = scalar * Math.min(yPos, yPos + ht);
+    let w = scalar * Math.abs(wd), h = scalar * Math.abs(ht);
+    if (w < 1 || h < 1 || x > width || y > height || x + w < 0 || y + h < 0) { return; }
 
-    // Select the color based on the index (modulo length of colors array)
     let color = this.colors[ind % this.colors.length];
+    // A square is "large" when its short side is over 14% of the screen's short side.
+    let large = Math.min(w, h) > Math.min(width, height) * 0.14;
+    let photos = img['photos'];
 
-    fill(color[0], color[1], color[2]);
-    // Set the stroke color to the very light, highly saturated blue
-    stroke(148, 153, 194);
-
-    rect(scalar * xPos, scalar * yPos, scalar * wd, scalar * ht);
+    push();
+    if (large && photos && this.photosDrawn < 5 && (ind % 2 === 1)) {
+      this.photosDrawn++;
+      uiCoverRounded(photos[ind % photos.length], x, y, w, h, 14);
+      noFill();
+    } else {
+      fill(color[0], color[1], color[2], 215);
+    }
+    stroke(255, 255, 255, 150);
+    strokeWeight(2);
+    rect(x, y, w, h, large ? 14 : 4);
+    pop();
   }
   // Method to handle canvas resizing
 this.onResize = function() {
@@ -121,10 +134,11 @@ this.onResize = function() {
     var bass = fourier.getEnergy("bass");
     var mid = fourier.getEnergy("mid");
 
-    this.num = map(bass, 0, 255, 1, 20);
-    this.thr = map(mid, 0, 255, 1, 10);
+    this.num = map(bass, 0, 255, 4, 15);
+    this.thr = map(mid, 0, 255, 1, 5);
 
     this.generateFibo(this.num);
+    this.photosDrawn = 0;
     this.divSquare(0, 0, 0, 0, 1, 1);
   }
 }

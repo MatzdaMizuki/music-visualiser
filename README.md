@@ -24,7 +24,8 @@ University of London (Goldsmiths) BSc Computer Science, CM1010 final project.
 - Play/pause, next/previous page, song menu, fullscreen; mouse and touch support
 - Responsive layout for mobile, tablet and desktop (every page has a resize handler)
 - Beat detection (from the lecture code) triggering fireworks on the cover page
-- A GUI slider (p5.gui) to control the speed of the travelling images on the waves page
+- A GUI slider (p5.gui) to control the speed of the travelling (background-removed) children on the Fibonacci page, whose largest squares are occasionally filled with photos
+- Apple Music inspired controls (control dock, round list button, song cards) and system-font typography
 - Object-oriented structure: each page is a constructor function with `name`, `draw()` and `onResize()`, held in a `Visualisations` container
 
 ## What I wrote

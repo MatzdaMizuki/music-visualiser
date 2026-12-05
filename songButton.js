@@ -27,25 +27,11 @@ class SongButton {
     //Decide the position and size of each song bbotton depends on the device window size.
     //To display song buttons vertically, defining y position based on song index.
     onResize(){
-        if (window.innerWidth <= mobileWidth) { 
-            this.x = window.innerWidth - 250;
-            this.y = 50 + (this.index * 40);
-            this.width = 200;
-            this.height = 30;
-            this.textSize = 12;
-        } else if (window.innerWidth <= tabletWidth) { 
-            this.x = window.innerWidth - 350;
-            this.y = 50 + (this.index * 50);
-            this.width = 300;
-            this.height = 40;
-            this.textSize = 16; 
-        } else { // Laptop and Desktop
-            this.x = window.innerWidth - 450;
-            this.y = 50 + (this.index * 50);
-            this.width = 400;
-            this.height = 50;
-            this.textSize = 20;
-        }
+        var w = Math.min(380, window.innerWidth - 40);
+        this.width = w;
+        this.height = 64;
+        this.x = window.innerWidth - w - 20;
+        this.y = 74 + this.index * 72;
     }
 
     setVisibility(visible) {
@@ -54,23 +40,44 @@ class SongButton {
     //show() method checks if the variable visible value is true, and if so, display the song buttons.
     //Ref: https://p5js.org/reference/#/p5.Element/show
     show() {
-        //before showing song buttons, call the onResize method
-        this.onResize(); 
-
-        if (this.visible) {
-
-            fill(255, 255, 255, 127); 
-            rect(this.x, this.y, this.width, this.height);
-            fill(0);
-            
-            textSize(this.textSize);
-            textFont('Helvetica');             
-            text(this.name, this.x + 5, this.y + this.height - 5);
+        this.onResize();
+        if (!this.visible) { return; }
+        var isPlaying = currentPlayingSong === this.sound && this.playButton.playing;
+        uiGlass(this.x, this.y, this.width, this.height, 16, 205);
+        push();
+        // Album-art tile
+        var t = 44, tx = this.x + 10, ty = this.y + 10;
+        var g = drawingContext.createLinearGradient(tx, ty, tx + t, ty + t);
+        g.addColorStop(0, this.index % 2 ? '#0A84FF' : '#FF375F');
+        g.addColorStop(1, this.index % 2 ? '#BF5AF2' : '#FF9F0A');
+        drawingContext.fillStyle = g;
+        noStroke();
+        rect(tx, ty, t, t, 9);
+        fill(255);
+        uiText(22, true);
+        textAlign(CENTER, CENTER);
+        text('\u266A', tx + t / 2, ty + t / 2 + 1);
+        // Titles
+        textAlign(LEFT, BASELINE);
+        var parts = this.name.split(': ');
+        fill(255);
+        uiText(16, true);
+        text(parts.length > 1 ? parts[1].charAt(0).toUpperCase() + parts[1].slice(1) : this.name, this.x + 66, this.y + 30);
+        fill(255, 255, 255, 150);
+        uiText(13, false);
+        text(parts.length > 1 ? parts[0] : 'Song', this.x + 66, this.y + 49);
+        // Equaliser bars when this song is playing
+        if (isPlaying) {
+            fill('#FF375F');
+            for (var i = 0; i < 3; i++) {
+                var h = 8 + 14 * abs(sin(frameCount * 0.12 + i * 1.7));
+                rect(this.x + this.width - 36 + i * 7, this.y + this.height / 2 + 11 - h, 4, h, 2);
+            }
         }
+        pop();
     }
-    //it checks if each of the song button is clicked / touched.
     hitCheck(x,y) {
-        console.log('SongButton hitCheck'); //check if hitCheck() is called
+        
         if (x > this.x &&
             x < this.x + this.width &&
             y > this.y &&

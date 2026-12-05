@@ -24,7 +24,7 @@ function Messages () {
         let totalHeight; 
         let mobileHeight = 150;  
         let tabletHeight = 200; 
-        let laptopHeight = 500; 
+        let laptopHeight = 430; 
 
         if (window.innerWidth <= mobileWidth) {
         totalHeight = mobileHeight; // smaller total height for mobile devices
@@ -54,14 +54,12 @@ function Messages () {
 
         // Changing text color based on whether the index is even or odd.
         textAlign(CENTER, CENTER);
-        if (currentTextIndex === 0 || currentTextIndex === 2 || currentTextIndex === 4) {
-            fill(color(0, 0, 102)); 
-        } else {
-            fill(color(0, 102, 102)); 
-        }
-        textSize(fontSize);
+        noStroke();
+        fill(255);
+        drawingContext.shadowColor = 'rgba(0,0,0,0.7)';
+        drawingContext.shadowBlur = 14;
+        uiText(fontSize + 6, true);
 
-        // Loop to display each line of the message.
         for (let i = 0; i < texts.length; i++) {
         text(texts[i], 0, -totalHeight/2 + i * lineSpacing);
         }

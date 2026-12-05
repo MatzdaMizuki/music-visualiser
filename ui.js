@@ -1,0 +1,111 @@
+// Shared look-and-feel helpers (Apple Music inspired).
+// Fonts: San Francisco on Apple devices (-apple-system), Inter (bundled, OFL) everywhere else.
+var UI_FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif';
+
+function uiText(size, bold) {
+    textFont(UI_FONT);
+    textStyle(bold ? BOLD : NORMAL);
+    textSize(size);
+}
+
+// Frosted-glass style rounded panel (canvas cannot blur what is behind, so we use a dark translucent fill + soft shadow).
+function uiGlass(x, y, w, h, r, alpha) {
+    push();
+    drawingContext.shadowColor = 'rgba(0,0,0,0.38)';
+    drawingContext.shadowBlur = 28;
+    drawingContext.shadowOffsetY = 10;
+    fill(30, 30, 36, alpha === undefined ? 175 : alpha);
+    stroke(255, 255, 255, 40);
+    strokeWeight(1);
+    rect(x, y, w, h, r);
+    pop();
+}
+
+// Draw an image so that it fills (x, y, w, h) like CSS background-size: cover.
+function uiCover(im, x, y, w, h) {
+    var s = Math.max(w / im.width, h / im.height);
+    var sw = w / s, sh = h / s;
+    image(im, x, y, w, h, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh);
+}
+
+// Same as uiCover but clipped to a rounded rectangle.
+function uiCoverRounded(im, x, y, w, h, r) {
+    push();
+    drawingContext.beginPath();
+    if (drawingContext.roundRect) { drawingContext.roundRect(x, y, w, h, r); } else { drawingContext.rect(x, y, w, h); }
+    drawingContext.clip();
+    uiCover(im, x, y, w, h);
+    pop();
+}
+
+// Vertical gradient background.
+function uiGradient(top, bottom) {
+    var g = drawingContext.createLinearGradient(0, 0, 0, height);
+    g.addColorStop(0, top);
+    g.addColorStop(1, bottom);
+    drawingContext.save();
+    drawingContext.fillStyle = g;
+    drawingContext.fillRect(0, 0, width, height);
+    drawingContext.restore();
+}
+
+// Strong, saturated colour from a hue (0-360). Returns [r, g, b].
+function uiVivid(h) {
+    h = ((h % 360) + 360) % 360;
+    var s = 0.9, l = 0.55;
+    var c = (1 - Math.abs(2 * l - 1)) * s;
+    var x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    var m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+    return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+
+// ---- Glyphs (rounded joins, like SF Symbols) ----
+function uiGlyphStyle(col) {
+    drawingContext.fillStyle = col || '#fff';
+    drawingContext.strokeStyle = col || '#fff';
+    drawingContext.lineJoin = 'round';
+    drawingContext.lineCap = 'round';
+}
+
+function uiTriangle(cx, cy, s, dir, col) {
+    var c = drawingContext;
+    c.save(); uiGlyphStyle(col); c.lineWidth = s * 0.22;
+    c.beginPath();
+    if (dir > 0) { c.moveTo(cx - s * 0.32, cy - s * 0.42); c.lineTo(cx + s * 0.42, cy); c.lineTo(cx - s * 0.32, cy + s * 0.42); }
+    else { c.moveTo(cx + s * 0.32, cy - s * 0.42); c.lineTo(cx - s * 0.42, cy); c.lineTo(cx + s * 0.32, cy + s * 0.42); }
+    c.closePath(); c.fill(); c.stroke(); c.restore();
+}
+
+function uiPlayGlyph(cx, cy, s, col) { uiTriangle(cx + s * 0.04, cy, s, 1, col); }
+
+function uiPauseGlyph(cx, cy, s, col) {
+    var c = drawingContext;
+    c.save(); uiGlyphStyle(col);
+    var w = s * 0.26, h = s * 0.86, g = s * 0.2, r = w * 0.35;
+    [cx - g - w / 2, cx + g - w / 2].forEach(function (x) {
+        c.beginPath();
+        if (c.roundRect) { c.roundRect(x, cy - h / 2, w, h, r); } else { c.rect(x, cy - h / 2, w, h); }
+        c.fill();
+    });
+    c.restore();
+}
+
+// Fast-forward / rewind: two triangles.
+function uiSkipGlyph(cx, cy, s, dir, col) {
+    uiTriangle(cx - dir * s * 0.28, cy, s * 0.85, dir, col);
+    uiTriangle(cx + dir * s * 0.28, cy, s * 0.85, dir, col);
+}
+
+// Apple Music "list" icon: bullets + lines.
+function uiListGlyph(cx, cy, s, col) {
+    var c = drawingContext;
+    c.save(); uiGlyphStyle(col); c.lineWidth = s * 0.11;
+    for (var i = -1; i <= 1; i++) {
+        var y = cy + i * s * 0.3;
+        c.beginPath(); c.arc(cx - s * 0.42, y, s * 0.06, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.moveTo(cx - s * 0.22, y); c.lineTo(cx + s * 0.45, y); c.stroke();
+    }
+    c.restore();
+}

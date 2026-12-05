@@ -9,7 +9,7 @@
 
 function Circle_Wavepattern () {
     this.name = "circle_wavepattern";
-    this.color = [random(150, 255), random(150,255), random(150, 255)]
+    this.color = uiVivid(random(0, 360))
        
     // Array to hold the atom objects created from the Atom constructor.
     var atoms = [];
@@ -24,8 +24,8 @@ function Circle_Wavepattern () {
         fourier.analyze();
         var amp = fourier.getEnergy(20,200);
         
-        stroke(this.color);
-        strokeWeight(2);
+        stroke(uiVivid(frameCount * 0.6));
+        strokeWeight(3);
         noFill();
         push();
         // Setting the center of the circle at the center of the canvas.

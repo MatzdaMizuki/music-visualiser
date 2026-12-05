@@ -55,27 +55,21 @@ function preload(){
 
     // Upload various images.
     // Images for backgrounds
-    img['bgSpectrum'] = loadImage('assets/dj-hands.jpg');
     img['bgNoise'] = loadImage('assets/neon-notes.jpg');
     img['bgWave'] = loadImage('assets/note-puzzle.jpg');
 
 
     // Page 1 - Spectrum page
-    img['spectrumArt'] = loadImage('assets/headphones.jpg');
+    img['headphones'] = loadImage('assets/headphones-cut.png');
     
-    // Page 2 - GUI- base
-    
-    img['travelB'] = loadImage('assets/gold-notes.jpg');
-    img['travelA'] = loadImage('assets/cherry-notes.jpg');
-    img['travelC'] = loadImage('assets/sheet-music.jpg');
-    img['travelD'] = loadImage('assets/record-shop.jpg');
+    // Page 2 - Fibonacci: cut-out kids travel across; Unsplash photos fill some of the big squares
+    var kidNames = ['kid-cheer', 'kid-walk', 'kid-smile', 'kid-laugh', 'kid-bubbles', 'kid-peach', 'kid-bowtie', 'kid-paint', 'kid-hide', 'kid-bubble-blow'];
+    img['kids'] = kidNames.map(function(n) { return loadImage('assets/kids/' + n + '.png'); });
+    var photoNames = ['cherry-notes', 'gold-notes', 'sheet-music', 'record-shop', 'vinyl-spines', 'headphones', 'neon-notes', 'note-puzzle'];
+    img['photos'] = photoNames.map(function(n) { return loadImage('assets/' + n + '.jpg'); });
 
-    // Page 3 for noise_base
+    // Page 3 - petals (background photo only)
     img['bgNoise'] = loadImage('assets/neon-notes.jpg');
-    img['noiseA'] = loadImage('assets/vinyl-spines.jpg');
-    img['noiseB'] = loadImage('assets/record-shop.jpg');
-    img['noiseC'] = loadImage('assets/cherry-notes.jpg');
-    img['noiseD'] = loadImage('assets/gold-notes.jpg');  
 
     // Page 4 for Needle background
     img['panelA'] = loadImage('assets/vinyl-spines.jpg');
@@ -91,8 +85,7 @@ function setup(){
     amplitude = new p5.Amplitude();
 
     frameRate(60);
-    travelling_images = new Travelling_Images(width); 
-    bg = new Background();   
+        bg = new Background();   
     background(0);
     namiPattern = new Nami();
     noisePattern = new NoisePattern();
@@ -163,8 +156,8 @@ function windowResized(){
     }
     
     playButton.onResize();
-    forwardButton.onResize();
-    backButton.onResize();
+    controls.forwardButton.onResize();
+    controls.backButton.onResize();
     controls.hamburgerButton.onResize();
     for (let button of SongButton.instances) {
         button.onResize();
