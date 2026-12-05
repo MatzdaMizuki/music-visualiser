@@ -1,0 +1,175 @@
+// Local variables for uploading music & images //
+// Variable for images
+var img = {};
+// Variable for the p5 sound object
+var sounds = [];
+
+// Variables for setup method //
+// Global variable for controls and input
+var controls = null;
+// Store visualizations in a container
+var vis = null;
+// Variable for p5 fast Fourier transform
+var fourier;
+let amplitude;
+
+
+// Global variables for SongButton class //
+// Container for song that is currently playing. This is the sound object that has the status of playing=true.
+var currentPlayingSong = null; 
+// Container for each song button, it displays the song name.
+var songButton;
+// Container for an array of each songButton.
+var buttons =[]; 
+
+// Local variables used for window resize //
+// Visualization that feeds into wave pattern.
+var travelling_objects; 
+// Button to play and pause the music
+var playButton; 
+// Button to change the visual forwardly
+var forwardButton;
+// Button to change the visual backwardly
+var backButton;
+let mobileWidth = 600;  
+let tabletWidth = 1024; 
+let namiPattern;
+let noisePattern;
+let fibonacciPattern;
+
+
+function preload(){
+    // Load music files and store in sounds array
+    // Use setVolume function as some music volume was smaller than the other.
+    // Create name argument so that we can use it in song button label.
+
+    var sound1 = loadSound('assets/original_groove.mp3', function() {
+        sound1.setVolume(1);});
+        sound1.name = "Original demo: groove";
+    
+    var sound2 = loadSound('assets/original_ambient.mp3', function() {
+        sound2.setVolume(1);});
+        sound2.name = "Original demo: ambient";
+    
+    sounds = [sound1, sound2];
+
+    // Upload various images.
+    // Images for backgrounds
+    img['bgSpectrum'] = loadImage('assets/bgSpectrum.jpg');
+    img['bgNoise'] =loadImage('assets/bgNoise.jpg')
+    img['bgWave'] = loadImage('assets/bgWave.jpg');
+
+
+    // Page 1 - Spectrum page
+    img['spectrumArt'] = loadImage('assets/spectrumArt.png');
+    
+    // Page 2 - GUI- base
+    
+    img['travelB'] = loadImage('assets/travelB.png');
+    img['travelA'] = loadImage('assets/travelA.png');
+    img['travelC'] = loadImage('assets/travelC.png');
+    img['travelD'] = loadImage('assets/travelD.png');
+
+    // Page 3 for noise_base
+    img['bgNoise'] = loadImage('assets/bgNoise.jpg');
+    img['noiseA'] = loadImage('assets/noiseA.png');
+    img['noiseB'] = loadImage('assets/noiseB.png');
+    img['noiseC'] = loadImage('assets/noiseC.png');
+    img['noiseD'] = loadImage('assets/noiseD.png');  
+
+    // Page 4 for Needle background
+    img['panelA'] = loadImage('assets/panelA.jpg');
+    img['panelB'] = loadImage('assets/panelB.jpg');
+    img['panelD'] = loadImage('assets/panelD.jpg');
+    img['panelC'] = loadImage('assets/panelC.jpg');
+}
+
+function setup(){
+    // Create a canvas, instantiate the FFT object, setup the background.
+    createCanvas(windowWidth, windowHeight);
+    fourier = new p5.FFT();
+    amplitude = new p5.Amplitude();
+
+    frameRate(60);
+    travelling_images = new Travelling_Images(width); 
+    bg = new Background();   
+    background(0);
+    namiPattern = new Nami();
+    noisePattern = new NoisePattern();
+    fibonacciPattern = new Fibonacci();
+
+
+    // Create a new visualization container and add visualizations
+    vis = new Visualisations(); 
+    
+    //vis.add(new Test_Canvas());
+    vis.add(new Spectrum());
+    vis.add(new Gui_Base());  
+    vis.add(new NoisePattern());
+    vis.add(new Needles());
+    vis.add(new Circle_Wavepattern());
+   
+    playButton = new PlayButton(sounds);
+    for (let i = 0; i < sounds.length; i++) {
+        // I added playButton to control playButton state from SongButton
+        buttons.push(new SongButton(sounds[i], i, playButton)); 
+    }
+    // I added vis and playButton to clarify controlAndInput refers to global variable not class PlayButton object
+    controls = new ControlsAndInput(vis, sounds, buttons, playButton); 
+}
+
+function draw(){
+    // Draw the selected visualization and the controls.
+    //background(0);
+    bg.draw(vis.selectedVisual.name);
+    setGlobalAngleMode(vis.selectedVisual.name);
+    vis.selectedVisual.draw();
+
+    //vis.selectedVisual.draw(); 
+    controls.draw();
+}
+// I wrote code for mouseClicked and touchStarted 
+function mouseClicked(){
+    // Call the 'mousePressed' method of the controls and check if any of the song buttons were clicked.
+    controls.mousePressed(mouseX,mouseY);
+    for (let button of buttons) {
+        if (button.hitCheck(mouseX,mouseY)) {
+            break;
+        }
+    }
+}
+
+function touchStarted() {
+    // If there are any touches detected, get the coordinates of the first touch and call the 'mousePressed' function of the controls.
+    // Also check if any of the song buttons were hit.
+    if (touches.length > 0) {
+        var touchX = touches[0].x;
+        var touchY = touches[0].y;
+        controls.mousePressed(touchX, touchY);
+        for (let button of buttons) {
+            if (button.hitCheck(touchX, touchY)) {
+                break;
+            }
+        }
+    }
+}
+
+function windowResized(){
+    // When the window is resized, resize the canvas and call the 'onResize' method of the selected visualization if it has one.
+    // Also resize students' images and adjust the position of the control buttons. Finally, resize all SongButton instances.
+    resizeCanvas(windowWidth, windowHeight);
+    if(vis.selectedVisual.hasOwnProperty('onResize')){
+        vis.selectedVisual.onResize();
+    }
+    
+    playButton.onResize();
+    forwardButton.onResize();
+    backButton.onResize();
+    controls.hamburgerButton.onResize();
+    for (let button of SongButton.instances) {
+        button.onResize();
+    }
+    if (vis.selectedVisual.travelling_images) {
+        vis.selectedVisual.travelling_images.onResize(width);
+    }
+}
