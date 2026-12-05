@@ -11,13 +11,13 @@ function Nami() {
     this.name = "Nami";
 
     // Original settings and layout parameters
-    let fixedUnitSize = 40;
+    let fixedUnitSize = 40;   // recalculated from the screen width so the waves stay big enough to read
     let horizontalUnits, verticalUnits, offsetX, offsetY;
 
     // Setting up the wave pattern by determining the number of units
     // vertically and horizontally based on the canvas size.
     this.setupWavePattern = function() {
-        unitSize = fixedUnitSize;
+        unitSize = constrain(width / 9, 70, 150);
         horizontalUnits = Math.ceil(width / unitSize) + 1;
         verticalUnits = Math.ceil(height / (unitSize * 0.25)) + 1; 
 
@@ -36,7 +36,7 @@ function Nami() {
         let kakudoA = ((passedTime % (3000 * map(level, 0, 1, 0.5, 2))) / (3000 * map(level, 0, 1, 0.5, 2))) * TWO_PI;
 
         // Clearing the background
-        background(0);
+        background(5, 40, 90);
 
         // Drawing the wave pattern by iterating over each unit
         for(let i = 0; i < verticalUnits * horizontalUnits; ++i) {
@@ -52,10 +52,12 @@ function Nami() {
             let kakudoB = (i % (horizontalUnits + 1)) / horizontalUnits * TWO_PI;
 
             // Setting the fill and stroke properties
-            fill(175, 219, 245, 100); // Pale Blue
+            // Ocean colours: deep blue at the top shading to turquoise at the bottom
+            let depth = verticalNum / verticalUnits;
+            fill(lerp(10, 20, depth), lerp(70, 170, depth), lerp(150, 190, depth)); 
             ellipse(x, y, hankei * 2);
-            strokeWeight(hankei / 9);
-            stroke(0, 31, 63); // Navy
+            strokeWeight(max(2, hankei / 12));
+            stroke(235, 248, 255); // sea-foam white lines
 
             // Drawing arcs for the wave pattern
             for (let j = 1; j <= 4; ++j) {

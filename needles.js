@@ -30,8 +30,8 @@ function Needles() {
         this.onResize();
         fourier.analyze();
 
-        // Dim the Nami pattern so the cards stand out
-        push(); noStroke(); fill(0, 0, 20, 120); rect(0, 0, width, height); pop();
+        // Slight tint so the cards stand out
+        push(); noStroke(); fill(0, 20, 50, 40); rect(0, 0, width, height); pop();
 
         var currentBin = 0;
         for (var i = 0; i < this.plotsDown; i++) {

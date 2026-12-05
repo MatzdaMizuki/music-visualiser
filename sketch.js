@@ -55,7 +55,7 @@ function preload(){
 
     // Upload various images.
     // Images for backgrounds
-    img['bgNoise'] = loadImage('assets/neon-notes.jpg');
+    img['bgNoise'] = loadImage('assets/cherry-blossom.jpg');
     img['bgWave'] = loadImage('assets/note-puzzle.jpg');
 
 
@@ -69,7 +69,7 @@ function preload(){
     img['photos'] = photoNames.map(function(n) { return loadImage('assets/' + n + '.jpg'); });
 
     // Page 3 - petals (background photo only)
-    img['bgNoise'] = loadImage('assets/neon-notes.jpg');
+    img['bgNoise'] = loadImage('assets/cherry-blossom.jpg');
 
     // Page 4 for Needle background
     img['panelA'] = loadImage('assets/vinyl-spines.jpg');

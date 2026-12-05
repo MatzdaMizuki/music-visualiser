@@ -5,6 +5,7 @@
 | File | Photographer (from the Unsplash file name) | Link |
 |---|---|---|
 | assets/note-puzzle.jpg | Danielle-Claude Belanger | https://unsplash.com/photos/GEh8HK7d0tU |
+| assets/cherry-blossom.jpg | Mark Tegethoff | https://unsplash.com/photos/NMLv5HQZnK4 |
 | assets/neon-notes.jpg | Logan Voss | https://unsplash.com/photos/6PRmtp055hY |
 | assets/headphones.jpg, assets/headphones-cut.png (background removed) | Igor Omilaev | https://unsplash.com/photos/0d7is4rDYIA |
 | assets/cherry-notes.jpg | Giorgi Iremadze | https://unsplash.com/photos/u71e7vtGSis |
