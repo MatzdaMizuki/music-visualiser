@@ -109,3 +109,42 @@ function uiListGlyph(cx, cy, s, col) {
     }
     c.restore();
 }
+
+// ---- Explanation cards ----
+// Word-wrap helper using the current text settings.
+function uiWrap(str, maxW) {
+    var words = str.split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+        var t = cur ? cur + ' ' + words[i] : words[i];
+        if (textWidth(t) > maxW && cur) { lines.push(cur); cur = words[i]; } else { cur = t; }
+    }
+    if (cur) { lines.push(cur); }
+    return lines;
+}
+
+// Glass card that explains what the visuals mean. items: [{c: [r,g,b], h: 'Heading', t: 'Description'}]
+// Returns nothing; (x, y) is the top-left corner (or centre if centred is true).
+function uiInfoCard(title, items, x, y, w, centred) {
+    var s = w < 300 ? 0.85 : 1;
+    var pad = 18 * s, body = 13 * s, lh = 18 * s;
+    push();
+    uiText(body, false);
+    var inner = w - pad * 2 - 16 * s;
+    var blocks = items.map(function (it) { return uiWrap(it.t, inner); });
+    var h = pad * 2 + 24 * s + items.reduce(function (a, it, i) { return a + lh + blocks[i].length * lh + 8 * s; }, 0);
+    if (centred) { x -= w / 2; y -= h / 2; }
+    uiGlass(x, y, w, h, 18, 200);
+    noStroke(); textAlign(LEFT, BASELINE);
+    fill(255); uiText(16 * s, true);
+    text(title, x + pad, y + pad + 14 * s);
+    var cy = y + pad + 24 * s + 10 * s;
+    for (var i = 0; i < items.length; i++) {
+        var c = items[i].c;
+        fill(c[0], c[1], c[2]); ellipse(x + pad + 4 * s, cy - 4 * s, 8 * s, 8 * s);
+        uiText(body, true); text(items[i].h, x + pad + 16 * s, cy);
+        fill(255, 255, 255, 190); uiText(body, false);
+        for (var j = 0; j < blocks[i].length; j++) { text(blocks[i][j], x + pad + 16 * s, cy + lh * (j + 1)); }
+        cy += lh + blocks[i].length * lh + 8 * s;
+    }
+    pop();
+}

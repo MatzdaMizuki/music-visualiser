@@ -126,6 +126,14 @@ function NoisePattern() {
             petals[i].edge();
             petals[i].show();
         }
+
+        if (width > 700) {
+            uiInfoCard("What you are seeing", [
+                { c: [255, 255, 255], h: "Faint lines = a flow field", t: "Perlin noise gives every grid cell a smooth direction; the field slowly drifts, like wind." },
+                { c: [255, 105, 160], h: "Petals = 5,000 particles", t: "Each one follows the direction of the cell it is in, so they swirl together instead of moving randomly." },
+                { c: [255, 55, 95],   h: "Colour = loudest frequency", t: "The strongest bin in the spectrum (now " + round(maxSpectrum) + " / 255) shifts the petals from white to deep pink. Louder music, deeper pink." }
+            ], 24, 24, 320);
+        }
     };
 
     this.onResize = function() {

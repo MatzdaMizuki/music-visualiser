@@ -42,6 +42,16 @@ function Spectrum() {
 
         // 4. Title
         this.musicalText.draw(spectrum);
+        // 5. Explanation card (hidden on very small screens)
+        if (width > 700) {
+            var bassNow = round(fourier.getEnergy("bass"));
+            uiInfoCard("What you are seeing", [
+                { c: [255, 55, 95],  h: "Bars = the spectrum", t: "An FFT splits the sound into frequencies. Low notes are on the left, high notes on the right; a taller bar means more energy there." },
+                { c: [255, 159, 10], h: "Headphones = bass", t: "They swell with the bass band (20-140 Hz). Bass energy right now: " + bassNow + " / 255." },
+                { c: [10, 132, 255], h: "Fireworks = beats", t: "A beat is detected when the loudness jumps above its recent average, and each one launches a firework." },
+                { c: [191, 90, 242], h: "Title size = loudness", t: "The text grows with the average level of all frequencies." }
+            ], 24, 24, 320);
+        }
         pop();
     };
 }
