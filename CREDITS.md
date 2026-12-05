@@ -37,7 +37,9 @@ UI text uses the system font (San Francisco on Apple devices) and falls back to 
 
 ## Music
 
-`assets/original_groove.mp3` and `assets/original_ambient.mp3` were generated for this project and may be reused freely.
+J.S. Bach, *Goldberg Variations* BWV 988, performed by Kimiko Ishizaka: **The Open Goldberg Variations** (2012), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain dedication) by the performer and producer Anne-Marie Sylvestre. Source: https://archive.org/details/OpenGoldbergVariations (project site: https://opengoldbergvariations.org/).
+
+Used here: Aria, Variatio 5, Variatio 7, Variatio 16 (Ouverture) and Variatio 25, re-encoded to 96 kbps MP3 (`assets/bach_*.mp3`).
 
 ## Code
 
